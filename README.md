@@ -1,184 +1,46 @@
-# CLI TODO Tool
+# Todo CLI
 
-A simple, powerful command-line TODO application with priority levels and filtering.
+一个命令行待办事项管理应用。
 
-## Features
+## 项目说明
 
-- ✅ Add tasks with optional priority (High/Medium/Low)
-- ✅ List tasks with filtering and sorting
-- ✅ Complete tasks with confirmation
-- ✅ Delete tasks
-- ✅ Persistent storage (JSON file)
-- ✅ Interactive prompts
+本项目由 Claude 自主完成开发和创建。从零开始构建了一个完整的 CLI todo manager 应用，包含任务管理、前端界面等完整功能。
 
-## Installation
+## 功能特性
 
-```bash
-# Install dependencies
-npm install
+- [功能列表](./AGENTS.md)
 
-# Build TypeScript
-npm run build
-
-# Make executable (optional)
-chmod +x bin/todo.js
-```
-
-## Usage
-
-### Add a Task
-
-```bash
-node dist/index.ts add Buy milk
-# Output: ✓ Added: Buy milk #1
-
-# With priority
-node dist/index.ts add Buy milk --priority 1
-# Output: ✓ Added: Buy milk #1 (Priority: High)
-```
-
-### List Tasks
-
-```bash
-# List pending tasks (default)
-node dist/index.ts list
-# Output:
-# ID  NAME                    PRIORITY  STATUS    TIME
-# ──────────────────────────────────────────────────
-# 1   Buy milk                High      Pending   2026-05-01 10:30
-
-# List all tasks
-node dist/index.ts list --all
-
-# Show completed tasks
-node dist/index.ts list --completed
-
-# Filter by priority
-node dist/index.ts list --priority 1
-
-# Sort by priority
-node dist/index.ts list --sort priority
-```
-
-### Complete a Task
-
-```bash
-node dist/index.ts complete 1
-# Interactive prompt: Complete "Buy milk"? [y/N]
-```
-
-### Delete a Task
-
-```bash
-node dist/index.ts delete 1
-# Interactive prompt: Delete "Buy milk"? [y/N]
-```
-
-## Command Line Interface
-
-### add
-```bash
-todo add <name> [--priority 1|2|3]
-```
-
-### list
-```bash
-todo list [--all|--completed|--priority N] [--sort time|priority|name]
-```
-
-### complete
-```bash
-todo complete <id|name>
-```
-
-### delete
-```bash
-todo delete <id|name>
-```
-
-## Project Structure
+## 项目结构
 
 ```
 todo-cli/
-├── src/
-│   ├── task-storage.ts   # Data storage logic
-│   └── index.ts          # Main application
-├── bin/
-│   └── todo.js           # Executable wrapper
-├── data/
-│   └── tasks.json        # Task storage (auto-created)
-├── dist/                 # Compiled JavaScript
-├── package.json
-├── tsconfig.json
-└── README.md
+├── src/           # 源代码
+├── bin/           # 可执行文件
+├── dist/          # 编译输出
+├── data/          # 数据文件
+├── specs/         # 需求规格说明
+└── index.html     # 前端界面
 ```
 
-## Implementation Details
+## 开发说明
 
-### Phase 1: Setup
-- TypeScript for type safety
-- JSON file for persistent storage
-- Inquirer for interactive prompts
+详细开发计划和实现记录请查看：
+- [实现计划](./IMPLEMENTATION_PLAN.md)
+- [开发指南](./PROMPT_build.md)
+- [需求规格](./specs/)
 
-### Phase 2: Add Command
-- Task name validation (required, max 200 chars)
-- Priority levels: 1=High, 2=Medium, 3=Low
-- Sequential ID generation
+## 技术栈
 
-### Phase 3: List Command
-- Filtering: pending/completed/all
-- Sorting: time/priority/name
-- Formatted table output
+- TypeScript
+- Node.js
+- CLI 交互库
 
-### Phase 4: Complete Command
-- Task identification by ID or name
-- Confirmation before completion
-- Status update with timestamp
+## 许可证
 
-### Phase 5: Delete Command
-- Task identification by ID or name
-- Confirmation before deletion
-- Automatic ID renumbering
+MIT License
 
-## Data Storage
+---
 
-Tasks are stored in `data/tasks.json`:
-
-```json
-[
-  {
-    "id": 1,
-    "name": "Buy milk",
-    "priority": 1,
-    "status": "pending",
-    "createdAt": "2026-05-01 10:30"
-  }
-]
-```
-
-## Development
-
-```bash
-# Watch mode for development
-npm run dev
-
-# Build for production
-npm run build
-
-# Run tests
-npm test
-```
-
-## Future Enhancements
-
-- [ ] Undo/redo functionality
-- [ ] Task editing
-- [ ] Batch operations
-- [ ] Statistics and analytics
-- [ ] Export to CSV/JSON
-- [ ] Color terminal output
-- [ ] Configuration file
-
-## License
-
-MIT
+**构建者**: Claude Code Assistant
+**创建日期**: 2025年5月
+**创建方式**: 本项目完全由 Claude Code 自主完成开发和部署，包含需求分析、代码实现、构建测试等全过程。
